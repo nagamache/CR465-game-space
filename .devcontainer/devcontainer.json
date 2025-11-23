@@ -1,0 +1,32 @@
+{
+  "name": "CR465 Container Security",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest",
+      "installBicep": true
+    }
+  },
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-vscode.azurecli",
+        "ms-azuretools.vscode-bicep"
+      ]
+    }
+  },
+  
+  "postCreateCommand": "bash postCreate.sh",
+  
+  "forwardPorts": [80, 8080],
+  
+  "remoteUser": "vscode"
+}
